@@ -81,8 +81,3 @@ AI_PROVIDER=openai OPENAI_API_KEY=your_key_here npm run test:e2e
 └── .github/workflows/ci.yml       # GitHub Actions CI pipeline
 ```
 
-## Interview Talking Points
-
-- **How do you prevent an AI self-healer from clicking the wrong button?** Constrained candidate extraction + action-tag compatibility checks + confidence threshold gating (`>= 0.70`) + visibility verification.
-- **How do you keep AI costs and latency low in CI?** Persistent healing cache (`.healing-cache/healed-locators.json`) + patch diff generation (`reports/healing-patches.md`) so engineers update Page Objects permanently via PR.
-- **How do you separate flaky UI locator drift from real defects?** Network `5xx` interception, assertion tracking, and post-failure AI triage classification (`NETWORK_5XX` vs `ASSERTION_FAILURE` vs `LOCATOR_DRIFT`).
